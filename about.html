@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuhusu Sisi - Joshua Bricks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* 1. BASE STYLES & RESET */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #fcfcfc;
+            font-family: "Poppins", sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 2. HEADER & STICKY NAVBAR */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: #1F1F1F;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo h1 {
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+        
+        /* Hamburger Menu Setup (CSS Only) */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .menu-toggle span {
+            width: 28px;
+            height: 3px;
+            background-color: white;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+        #nav-check {
+            display: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+        nav a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        nav a:hover, nav a.active {
+            color: #EBB700;
+        }
+
+        /* 3. PAGE TITLE HERO */
+        .page-title-banner {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.6)), url('images/bac1.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 60px 20px;
+            text-align: center;
+            color: white;
+        }
+        .page-title-banner h2 {
+            font-size: 42px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        /* 4. COMPANY STORY SECTION */
+        .story-section {
+            padding: 60px 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .story-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+        }
+        .story-block h3, .mission-block h3, .why-choose-us h3, .video-section h3 {
+            font-size: 26px;
+            color: #1F1F1F;
+            margin-bottom: 15px;
+            position: relative;
+            padding-bottom: 8px;
+        }
+        
+        .story-block h3::after, .mission-block h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background-color: #EBB700;
+        }
+
+        /* FOUNDER CARD STYLES */
+        .founder-card {
+            display: flex;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border-left: 4px solid #EBB700;
+            margin: 15px 0;
+        }
+        .founder-img-area {
+            flex: 1;
+            max-width: 300px;
+            min-height: 250px;
+            background-color: #ddd;
+        }
+        .founder-img-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .founder-info-area {
+            flex: 2;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .founder-info-area h4 {
+            font-size: 22px;
+            color: #1F1F1F;
+            margin-bottom: 2px;
+        }
+        .founder-title {
+            font-size: 13px;
+            color: #EBB700;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+        .founder-quote {
+            font-style: italic;
+            color: #555;
+            position: relative;
+        }
+
+        .mission-block {
+            background-color: #1F1F1F;
+            color: white;
+            padding: 30px;
+            border-radius: 6px;
+        }
+        .mission-block h3 {
+            color: white;
+        }
+
+        /* 5. WHY CHOOSE US SECTION */
+        .why-choose-us {
+            padding: 60px 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .why-choose-us h3 {
+            text-align: center;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+        .why-choose-us h3::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: #EBB700;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+        .feature-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-bottom: 3px solid #EBB700;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        .feature-img-container {
+            width: 100%;
+            height: 160px;
+            overflow: hidden;
+        }
+        .feature-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .feature-content {
+            padding: 20px;
+            text-align: center;
+        }
+        .feature-content h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #1F1F1F;
+        }
+        .feature-content p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* 6. VIDEO SECTION */
+        .video-section {
+            background-color: #f0f0f0;
+            padding: 60px 8%;
+            text-align: center;
+        }
+        .video-section h3 {
+            text-transform: uppercase;
+            margin-bottom: 35px;
+            display: inline-block;
+        }
+        .video-section h3::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background-color: #EBB700;
+        }
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            background-color: #000;
+            position: relative;
+            padding-bottom: 56.25%; 
+            height: 0;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* 7. FOOTER SECTION */
+        footer {
+            background-color: #111;
+            color: #aaa;
+            padding: 40px 8%;
+            text-align: center;
+            font-size: 14px;
+            border-top: 3px solid #EBB700;
+        }
+        footer p {
+            margin: 5px 0;
+        }
+        footer .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        footer .footer-links a:hover {
+            color: #EBB700;
+        }
+
+        /* 8. RESPONSIVE DESIGN (MEDIA QUERIES) */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 5%;
+            }
+
+            /* Nafasi ya kuwasha Hamburger Menu kwenye simu */
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: rgba(31, 31, 31, 0.98);
+                flex-direction: column;
+                gap: 0;
+                width: 100%;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease-out;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            }
+
+            nav a {
+                width: 100%;
+                padding: 15px 20px;
+                border-bottom: 1px solid rgba(255,255,255,0.05);
+                text-align: center;
+            }
+
+            /* Menu ikifunguliwa */
+            #nav-check:checked ~ nav {
+                max-height: 320px;
+            }
+
+            .page-title-banner h2 {
+                font-size: 32px;
+            }
+
+            /* Kurekebisha Kadi ya Mwanzilishi kwenye Simu */
+            .founder-card {
+                flex-direction: column;
+            }
+            .founder-img-area {
+                max-width: 100%;
+                height: 300px; /* Alifanya picha ionekane vizuri badala ya 50px */
+            }
+            
+            .founder-info-area {
+                padding: 20px;
+            }
+
+            .story-block h3, .mission-block h3, .why-choose-us h3, .video-section h3 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <input type="checkbox" id="nav-check">
+    <header>
+        <div class="logo">
+            <h1>Joshua Bricks</h1>
+        </div>
+        
+        <label for="nav-check" class="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">Kuhusu sisi</a>
+            <a href="bidhaa.html">Bidhaa</a>
+           
+            <a href="https://wa.me/255754628686">WhatsApp</a>
+            <a href="#">Mahali</a>
+        </nav>
+    </header>
+
+    <section class="page-title-banner">
+        <h2>Kuhusu Sisi</h2>
+    </section>
+
+    <section class="story-section">
+        <div class="story-grid">
+            
+            <div class="story-block">
+                <h3>Historia Yetu & Uzoefu</h3>
+                <p>Joshua Bricks ilianza safari yake mnamo mwaka 2018, Moshono Arusha na mheshimiwa JOSHUA KIVUYO, akiwa na lengo thabiti la kuleta mapinduzi katika sekta ya ujenzi nchini Tanzania. Kwa kipindi cha miaka mingi ya uzoefu, tumefanikiwa kuwa chaguo namba moja la mafundi, wakandarasi, na wamiliki wa nyumba wanaothamini uimara.</p>
+                <p style="margin-top: 15px;">Uzoefu wetu mpana sokoni unatupa uwezo wa kutengeneza tofali zenye ubora wa hali ya juu zinazostahimili hali zote huku tukizingatia viwango sahihi vya uhandisi na usalama.</p>
+            </div>
+            
+            <div class="founder-card">
+                <div class="founder-img-area">
+                    <img src="images/founder.jpg" alt="Joshua Kivuyo - Mwasisi wa Joshua Bricks">
+                </div>
+                <div class="founder-info-area">
+                    <h4>Mhe. Joshua Kivuyo</h4>
+                    <span class="founder-title">Mkurugenzi & Mwanzilishi Mkuu</span>
+                    <p class="founder-quote">"Lengo letu tangu siku ya kwanza halikuwa tu kuuza tofali, bali kuweka msingi thabiti wa ndoto za makazi ya Watanzania. Ubora na uaminifu ndio nguzo kuu zinazotofautisha Joshua Bricks."</p>
+                </div>
+            </div>
+            
+            <div class="mission-block">
+                <h3>Lengo letu</h3>
+                <p>Kutoa bidhaa za ujenzi zilizo imara na salama zaidi, kwa kutumia teknolojia ya kisasa na malighafi zilizothibitishwa, ili kuwawezesha wateja wetu kujenga majengo ya kudumu kwa bei nafuu na kwa urahisi zaidi.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-choose-us">
+        <h3>Kwanini Utuchague Sisi?</h3>
+        <div class="features-grid">
+            
+            <div class="feature-card">
+                <div class="feature-img-container">
+                    <img src="images/maji.jpeg" alt="Tofali zenye ubora">
+                </div>
+                <div class="feature-content">
+                    <h4>Ubora wa Hali ya Juu</h4>
+                    <p>Tofali zetu zote zinamwagiwa maji ya kutosha na zinapimwa uimara kabla ya kumfikia mteja.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-img-container">
+                    <img src="images/brick1.jpeg" alt="Uaminifu katika biashara">
+                </div>
+                <div class="feature-content">
+                    <h4>Uaminifu</h4>
+                    <p>Tunazingatia makubaliano ya idadi kamili na vipimo sahihi bila udanganyifu wowote.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-img-container">
+                    <img src="images/bei.jpg" alt="Bei nafuu ya tofali">
+                </div>
+                <div class="feature-content">
+                    <h4>Bei Nafuu</h4>
+                    <p>Tunatoa bei ya kiwandani inayomwezesha kila mtu kujenga bila kuumiza mfuko wake.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-img-container">
+                    <img src="images/delivery.jpg" alt="Usafiri wa tofali">
+                </div>
+                <div class="feature-content">
+                    <h4>Usafiri (Delivery)</h4>
+                    <p>Tunafanya usafirishaji wa tofali mpaka eneo lako la ujenzi kwa usalama na uhakika mkubwa.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="video-section">
+        <h3>Tazama Jinsi Tunavyofanya Kazi</h3>
+        <div class="video-container">
+            <iframe src="video/work.mp4" title="Joshua Bricks Video" allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links" style="margin-bottom: 20px;">
+            <a href="index.html">Home</a> | 
+            <a href="about.html">Kuhusu Sisi</a> | 
+            <a href="bidhaa.html">Bidhaa</a> | 
+            <a href="#">Picha</a>
+        </div>
+        <p>&copy; 2026 Joshua Bricks. Haki zote zimehifadhiwa.</p>
+        <p>Kiwanda Kipo: Moshono, Arusha, Tanzania</p>
+    </footer>
+
+</body>
+</html>

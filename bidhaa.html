@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bidhaa Zetu - Joshua Bricks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* 1. BASE STYLES & RESET */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #fcfcfc;
+            font-family: "Poppins", sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 2. NAVBAR WITH HAMBURGER MENU */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: #1F1F1F;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo h1 {
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+        
+        /* Hamburger Menu Setup (CSS Only) */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .menu-toggle span {
+            width: 28px;
+            height: 3px;
+            background-color: white;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+        #nav-check {
+            display: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+        nav a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        nav a:hover, nav a.active {
+            color: #EBB700;
+        }
+
+        /* 3. PAGE TITLE HERO */
+        .page-title-banner {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.6)), url('images/bac1.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 60px 20px;
+            text-align: center;
+            color: white;
+        }
+        .page-title-banner h2 {
+            font-size: 42px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        /* 4. PRODUCT GRID SECTION */
+        .products-section {
+            padding: 60px 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .products-grid {
+            display: grid;
+            /* Inajirekebisha yenyewe kulingana na ukubwa wa kioo */
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #eee;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .product-img-container {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background-color: #f0f0f0;
+        }
+        .product-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .product-card:hover .product-img-container img {
+            transform: scale(1.05);
+        }
+        .product-details {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .product-details h3 {
+            font-size: 20px;
+            color: #1F1F1F;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        .product-details p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        /* 5. CALL TO ACTION SECTION */
+        .cta-section {
+            background-color: #EBB700;
+            color: #1F1F1F;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .cta-section h3 {
+            font-size: 28px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        .cta-section p {
+            font-size: 16px;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+        .cta-phone-btn {
+            display: inline-block;
+            background-color: #1F1F1F;
+            color: white;
+            text-decoration: none;
+            padding: 14px 35px;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .cta-phone-btn:hover {
+            background-color: #333;
+            transform: translateY(-2px);
+        }
+
+        /* 6. FOOTER SECTION */
+        footer {
+            background-color: #111;
+            color: #aaa;
+            padding: 40px 8%;
+            text-align: center;
+            font-size: 14px;
+            border-top: 3px solid #EBB700;
+        }
+        footer p {
+            margin: 5px 0;
+        }
+        footer .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        footer .footer-links a:hover {
+            color: #EBB700;
+        }
+
+        /* 7. RESPONSIVE DESIGN (MEDIA QUERIES) */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 5%;
+            }
+
+            /* Nafasi ya kuwasha Hamburger Menu kwenye simu */
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: rgba(31, 31, 31, 0.98);
+                flex-direction: column;
+                gap: 0;
+                width: 100%;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease-out;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            }
+
+            nav a {
+                width: 100%;
+                padding: 15px 20px;
+                border-bottom: 1px solid rgba(255,255,255,0.05);
+                text-align: center;
+            }
+
+            /* Menu ikifunguliwa */
+            #nav-check:checked ~ nav {
+                max-height: 320px;
+            }
+
+            .page-title-banner h2 {
+                font-size: 32px;
+            }
+
+            .products-section {
+                padding: 40px 5%;
+            }
+
+            .cta-section h3 {
+                font-size: 22px;
+            }
+            .cta-section p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <input type="checkbox" id="nav-check">
+    <header>
+        <div class="logo">
+            <h1>Joshua Bricks</h1>
+        </div>
+        
+        <label for="nav-check" class="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">Kuhusu sisi</a>
+            <a href="bidhaa.html" class="active">Bidhaa</a>
+           
+            <a href="https://wa.me/255754628686">WhatsApp</a>
+            <a href="#">Mahali</a>
+        </nav>
+    </header>
+
+    <section class="page-title-banner">
+        <h2>Bidhaa Zetu</h2>
+    </section>
+
+    <section class="products-section">
+        <div class="products-grid">
+            
+            <div class="product-card">
+                <div class="product-img-container">
+                    <img src="images/brick1.jpeg" alt="Matofali Imara ya Joshua Bricks">
+                </div>
+                <div class="product-details">
+                    <h3>Matofali</h3>
+                    <p>Tunatengeneza tofali za block za vipimo mbalimbali (Nchi 4, 5, na 6) zenye uimara wa hali ya juu na zisizomega kwa ajili ya misingi na kuta.</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-container">
+                    <img src="images/cement.jpeg" alt="Saruji/Cement ya ujenzi">
+                </div>
+                <div class="product-details">
+                    <h3>Cement</h3>
+                    <p>Tunauza saruji (cement) kutoka viwanda vinavyoaminika nchini, yenye daraja thabiti (42.5N na 32.5R) inayofaa kwa kazi zote za ujenzi.</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-container">
+                    <img src="images/nondo.jpg" alt="Nondo za ujenzi">
+                </div>
+                <div class="product-details">
+                    <h3>Nondo</h3>
+                    <p>Nondo imara za nchi na vipimo vyote (8mm, 10mm, 12mm, na 16mm) zenye viwango vya TBS kwa ajili ya kuta, nguzo, na lenta za zege.</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-container">
+                    <img src="images/misumari.jpg" alt="Misumari ya ujenzi">
+                </div>
+                <div class="product-details">
+                    <h3>Misumari</h3>
+                    <p>Misumari ya kutosha ya mbao (nchi 2, 3, 4, na 5) pamoja na misumari ya bati na zege yenye ubora usiopinda kwa urahisi wakati wa kazi.</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-container">
+                    <img src="images/sand.jpg" alt="Mchanga wa ujenzi">
+                </div>
+                <div class="product-details">
+                    <h3>Mchanga</h3>
+                    <p>Mchanga safi usio na kanyaboya wala tope, unaofaa kabisa kwa ajili ya kufyatulia tofali, kupigia plasta (plastering), na kumwaga zege safi.</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-container">
+                    <img src="images/moram.jpg" alt="Moram/Kifusi">
+                </div>
+                <div class="product-details">
+                    <h3>Moram</h3>
+                    <p>Moram (kifusi safi) ya kiwango cha juu kwa ajili ya kujaza kwenye misingi ya nyumba (compaction) au kusawazisha barabara na maeneo ya wazi.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-container">
+            <h3>Wasiliana Nasi kwa Oda Kubwa</h3>
+            <p>Je, una mradi mkubwa wa ujenzi au unahitaji bidhaa kwa jumla? Tunatoa punguzo maalum la bei na usafiri wa uhakika mpaka site kwako.</p>
+            <a href="tel:+255754628686" class="cta-phone-btn">Piga Simu: 0754 628 686</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links" style="margin-bottom: 20px;">
+            <a href="index.html">Home</a> | 
+            <a href="about.html">Kuhusu Sisi</a> | 
+            <a href="bidhaa.html">Bidhaa</a> | 
+            <a href="#">Picha</a>
+        </div>
+        <p>&copy; 2026 Joshua Bricks. Haki zote zimehifadhiwa.</p>
+        <p>Kiwanda Kipo: Moshono, Arusha, Tanzania</p>
+    </footer>
+
+</body>
+</html>
